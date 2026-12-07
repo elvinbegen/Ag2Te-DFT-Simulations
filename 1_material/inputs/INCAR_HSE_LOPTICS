@@ -1,0 +1,47 @@
+Ag2Te bulk optics, step B: HSE06+SOC+D3 with LOPTICS, started from the PBE+SOC WAVECAR (step A)
+# start from the converged PBE+SOC wavefunction (same KPOINTS, same NBANDS)
+ISTART  = 1
+ICHARG  = 0
+LWAVE   = .TRUE.
+LCHARG  = .FALSE.
+
+# basis and precision (same as step A)
+ENCUT   = 500
+PREC    = Normal
+LREAL   = .FALSE.
+ADDGRID = .FALSE.
+LASPH   = .TRUE.
+LMAXMIX = 4
+
+# HSE06
+LHFCALC  = .TRUE.
+HFSCREEN = 0.2
+AEXX     = 0.25
+NKRED    = 2
+ALGO     = Damped
+TIME     = 0.4
+
+# electronic convergence
+ISMEAR  = 0
+SIGMA   = 0.01
+EDIFF   = 1E-06
+NELM    = 60
+
+# bands and parallelisation (NBANDS must equal the value used in step A)
+NBANDS  = 240
+KPAR    = 4
+
+# optics
+LOPTICS = .TRUE.
+NEDOS   = 4000
+CSHIFT  = 0.05
+
+# no ionic steps
+NSW     = 0
+IBRION  = -1
+ISIF    = 0
+
+# SOC and vdW (same as step A)
+LSORBIT       = .TRUE.
+LNONCOLLINEAR = .TRUE.
+IVDW          = 12
