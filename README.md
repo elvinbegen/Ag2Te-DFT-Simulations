@@ -69,7 +69,7 @@ All inputs of the QD model come from our own HSE06+SOC calculations. Experimenta
 **Optical constants of the QDs:**
 - Bulk dielectric function from HSE06+SOC LOPTICS (4×6×4 mesh); Kramers–Kronig implementation verified to 0.2%.
 - QD dielectric function by a scissor shift to the QD gap and Kramers–Kronig, **averaged over the measured size distribution** (σ_d/d = 13%). The resulting edge width (FWHM 0.21 eV) matches the measured width of the first absorption peak (~0.24 eV).
-- The high-frequency dielectric constant of the QD (ε∞ ≈ 15.4) is taken from this calculation and fed back into the Coulomb term of the QD model (self-consistent).
+- The high-frequency dielectric constant of the QD used in the Coulomb term of the QD model, ε∞ = 15.6 (range 15.1–16.2), comes from this calculation (scissor-shifted spectrum at the 1550 nm gap). The size-ensemble spectrum gives 15.4, inside this range, so the loop between the QD model and the optics is self-consistent.
 - Known limitation: the height of the absorption peak just above the gap depends on the k-point mesh; its effect will be quantified at device level.
 
 <p align="center">
