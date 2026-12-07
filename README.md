@@ -182,8 +182,8 @@ Only VASP inputs (INCAR, KPOINTS, POSCAR) and processed results are stored. Larg
 17. L. D. Whalley, J. M. Frost, B. J. Morgan and A. Walsh, *Phys. Rev. B* **99**, 085207 (2019).
 18. S. M. Sze and K. K. Ng, *Physics of Semiconductor Devices*, 3rd ed., Wiley (2007).
 19. L. E. Brus, *J. Chem. Phys.* **80**, 4403 (1984).
-20. Y. Wang et al., *Nat. Photonics* **18**, 236 (2024). <!-- TODO: full author list -->
-21. Aubert et al., *Nano Lett.* (2022). <!-- TODO: authors, volume, pages -->
+20. Y. Wang, L. Peng, J. Schreier, Y. Bi, A. Black, A. Malla, S. Goossens and G. Konstantatos, *Nat. Photonics* **18**, 236–242 (2024). https://doi.org/10.1038/s41566-023-01345-3
+21. T. Aubert, A. A. Golovatenko, M. Samoli, L. Lermusiaux, T. Zinn, B. Abécassis, A. V. Rodina and Z. Hens, *Nano Lett.* **22**, 1778–1785 (2022). https://doi.org/10.1021/acs.nanolett.2c00056
 22. A. Rohatgi, WebPlotDigitizer, https://automeris.io/
 23. S. Grimme, S. Ehrlich and L. Goerigk, *J. Comput. Chem.* **32**, 1456 (2011).
 
