@@ -119,21 +119,21 @@ All inputs of the QD model come from our own HSE06+SOC calculations. Experimenta
 │   ├── 00_overview.md            # pipeline, data flow, computing environment, conventions
 │   ├── 01_vasp_calculations.md … 08_diagnostic_scripts.md
 │   └── Supporting_Information_scripts.docx
-├── 1_material/
-│   ├── inputs/                   # INCAR templates (main tags only, no POTCAR)
-│   ├── analysis/                 # bandplot.py, bz_figure.py, carrier_mass.py
-│   │   └── archive/              # tensor.py, tensor2.py, mass_fit.py, hole_mass.py, mass_avg.py
-│   ├── qd_model/                 # brus.py
+├── figures/                      # figures produced by the scripts
+├── monoclinic/                   # β-Ag₂Te (P2₁/c), main results
+│   ├── 01_Geometry_Optimization/ # HSE06+D3 relaxation inputs (INCAR, KPOINTS, POSCAR)
+│   ├── 02_Band_Calculation/      # bandplot.py, bz_figure.py
+│   │   ├── HSE06_Band_Calculation/   # zero-weight HSE06+SOC band run inputs
+│   │   └── PBE_Band_Calculation/     # PBE+SOC run (starting WAVECAR) + plot
+│   ├── 03_Effective_Mass/        # carrier_mass.py
+│   │   └── archive/              # tensor.py, tensor2.py, mass_fit.py, hole_mass.py
+│   ├── 04_QD_Model/              # brus.py
 │   │   └── data/wang2024_fig1m/  # digitized points with error bars (5 csv files)
-│   └── results/                  # *_mass_results.dat, brus_main_curve.dat, logs
-├── 2_optical_constants/          # optics_quick.py, scissor_kk.py (+ Bruggeman, next)
-│   └── results/                  # nk_ens*.dat, nk_sc*.dat, logs
-├── 3_device_optics/              # vertical stack (TMM/FDTD) and waveguide (FDE/EME/FDTD)
-├── 4_electrical/
-├── 5_system/
-├── 6_bench/
-└── figures/
+│   └── 05_Optical_Properties/    # INCAR_HSE_LOPTICS, optics_quick.py, scissor_kk.py (+ Bruggeman, next)
+└── tetragonal/                   # earlier PBE work on the tetragonal phase (archived, see Section 5)
 ```
+
+The device, electrical and system stages (3–6) will be kept in separate repositories, starting with [QD-Photodetector-Simulations](https://github.com/elvinbegen/QD-Photodetector-Simulations).
 
 ## 8. Tools
 
