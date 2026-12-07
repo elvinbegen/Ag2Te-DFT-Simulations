@@ -115,7 +115,6 @@ All inputs of the QD model come from our own HSE06+SOC calculations. Experimenta
 ```
 .
 ├── README.md
-├── CLAUDE.md                     # guide for working on this repository with Claude Code
 ├── docs/                         # script documentation (= Supporting Information)
 │   ├── 00_overview.md            # pipeline, data flow, computing environment, conventions
 │   ├── 01_vasp_calculations.md … 08_diagnostic_scripts.md
