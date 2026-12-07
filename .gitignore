@@ -1,0 +1,32 @@
+# VASP: licensed or large files
+POTCAR
+WAVECAR
+WAVEDER
+CHGCAR
+CHG
+vasprun.xml
+OUTCAR
+PROCAR
+DOSCAR
+EIGENVAL
+XDATCAR
+PCDAT
+REPORT
+IBZKPT
+OSZICAR
+CONTCAR
+*.slurm
+slurm-*.out
+err
+out
+
+# Python
+__pycache__/
+*.pyc
+
+# editors / OS
+.DS_Store
+*.swp
+
+# local notes
+CLAUDE.local.md
