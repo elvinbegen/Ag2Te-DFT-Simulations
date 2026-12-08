@@ -30,8 +30,8 @@ Autonomous vehicles increasingly rely on **FMCW (frequency-modulated continuous-
  band structure    ──►  + scissor (QD gap)    ──►     TMM, FDTD check       ──►   (analytical)      ──►   (Python):
  effective masses       + Kramers–Kronig            B. Waveguide receiver         dark current            chirp, LO mixing,
  QD gap (Brus)          + Bruggeman EMA               FDE: Γ, modal loss, L₉₅     OghmaNano check         SNR vs range,
-                        → n, k files                  EME: taper                  → responsivity,         range–Doppler
-                                                      FDTD: transitions             bandwidth, NEP
+                        → n, k files                  FDTD: transitions           → responsivity,         range–Doppler
+                                                                                   bandwidth, NEP
                                                                                                           ▲
  Validation: measured QD gaps,         Validation: measured film                                          │
  bulk-gap literature                   absorption spectrum                        6. BENCH: 650 nm FMCW-style
