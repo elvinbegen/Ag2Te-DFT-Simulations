@@ -1,4 +1,4 @@
-# optics_quick.py — first check of a LOPTICS run
+# optics.py — first check of a LOPTICS run
 
 ## Purpose
 
