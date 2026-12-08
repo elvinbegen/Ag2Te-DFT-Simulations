@@ -2,7 +2,7 @@
 
 ### A first-principles-to-system design chain: from DFT band structure to quantum-dot optics, waveguide-integrated photodetectors and an FMCW link model
 
-**Elvin Beğen** · MSc Thesis, Photonics · Izmir Institute of Technology (İYTE) · Supervisor: Michael Barbier
+**Elvin Beğen** · MSc Thesis, Photonics · Izmir Institute of Technology (IZTECH) · Supervisor: Michael Barbier
 
 > **Status (December 2026):** in progress. The material chain is complete up to the optical constants of the quantum dots: bulk electronic structure, effective masses, a validated size-dependent QD model, the bulk dielectric function and the QD dielectric function including the measured size distribution. Next: effective-medium (Bruggeman) film constants and device simulations. Results are preliminary and will be updated.
 
@@ -14,12 +14,11 @@ Autonomous vehicles increasingly rely on **FMCW (frequency-modulated continuous-
 
 **Colloidal quantum dots (QDs)** are nanocrystals made in solution. They can be deposited directly on a silicon chip at low cost, and their absorption edge can be tuned by changing their size. **Silver telluride (Ag₂Te)** QDs absorb in the short-wave infrared and, unlike PbS or HgTe QDs, contain no lead or mercury (RoHS-compliant).
 
-**Thesis question:** Can a waveguide-integrated Ag₂Te QD photodetector work as an efficient, low-cost receiver for FMCW LiDAR? If so, which device geometry and which operating window (range, chirp, bandwidth) make it possible?
+**Thesis question:** Can a Ag₂Te QD photodetector work as an efficient, low-cost receiver for FMCW LiDAR? If so, which device geometry and which operating window (range, chirp, bandwidth) make it possible?
 
 ## 2. What makes this work different
 
 - **Coherent detection, not imaging or time-of-flight.** Ag₂Te QD photodetectors have been shown for imaging (Wang et al., *Nat. Photonics* 2024) and for pulsed time-of-flight LiDAR (Wang et al., *Adv. Mater.* 2025). In FMCW, the strong LO amplifies the weak signal. When the LO shot noise dominates, the detector's dark current and amplifier noise matter much less. What still matters are the quantum efficiency and the speed. Coherent detection therefore changes which properties of a QD detector matter. In an earlier on-chip comparison of Ge, InGaAs and QD photodetectors, which assumed direct detection, QDs stood out for their low dark current but were the slowest (Xu, Hu & Wang, *JOSA B* 2021). This thesis revisits that comparison under coherent detection.
-- **Waveguide integration to break the absorption–speed trade-off.** In a vertical stack, a thick QD film absorbs more light but is slow, because carriers must cross the film. On a waveguide, light travels along the detector and leaks into a thin QD layer on top of it (evanescent coupling). Absorption is then set by the **length**, while speed is set by the **thickness**. This architecture has been shown with PbS QDs on SiN and Si waveguides, but not with Ag₂Te and not for FMCW.
 - **Material properties from first principles.** Instead of a single literature absorption coefficient, the size- and fill-fraction-dependent optical constants n(λ), k(λ) of the QD film are derived from density functional theory (DFT). Experimental data are used for **validation only**, never as model inputs.
 
 ## 3. Simulation architecture
@@ -43,7 +42,7 @@ Autonomous vehicles increasingly rely on **FMCW (frequency-modulated continuous-
 |---|---|---|---|
 | 1. Material | What are the band gap, effective masses and QD gap vs size? | VASP, VASPKIT, Python | E_g, m*, QD size for 1550 nm |
 | 2. Optical constants | What are n and k of a QD film for a given QD size and fill fraction? | VASP (LOPTICS), Python | n,k files (Lumerical "sampled data" format) |
-| 3A. Vertical stack | What is the best a conventional top-illuminated QD photodiode can do? | TMM (Solcore / tmm), Lumerical FDTD | Absorption vs thickness (baseline) |
+| 3A. Vertical stack | What is the best a conventional top-illuminated QD photodiode can do? | TMM, Lumerical FDTD | Absorption vs thickness (baseline) |
 | 3B. Waveguide receiver | How much of the guided mode overlaps the QD layer, and how long must the detector be? | Lumerical MODE (FDE, EME), FDTD | Confinement factor Γ, modal absorption, L₉₅, design map |
 | 4. Electrical | How fast, how noisy, how efficient? | Analytical transit/RC model, OghmaNano | Responsivity, bandwidth, NEP, sensitivity table |
 | 5. System | What range and resolution does the receiver allow in an FMCW LiDAR? | Python (optionally Lumerical INTERCONNECT) | SNR vs range; comparison of vertical stack, waveguide and InGaAs |
@@ -55,7 +54,7 @@ All inputs of the QD model come from our own HSE06+SOC calculations. Experimenta
 
 **Bulk electronic structure (monoclinic β-Ag₂Te, P2₁/c, HSE06+SOC+D3):**
 - Narrow-gap semiconductor. **Direct gap at Γ: 0.178 eV** (reference gap of the QD model); smallest gap along the band path 0.129 eV.
-- The valence band has a small dip at Γ (camel-back shape); the true valence-band maximum lies off the high-symmetry path, so the fundamental gap is ≤ 0.120 eV.
+- The valence band has a small dip at Γ; the true valence-band maximum lies off the high-symmetry path, so the fundamental gap is ≤ 0.120 eV.
 - The conduction band near Γ is almost linear in k (consistent with β-Ag₂Te being a narrow-gap topological insulator), so band-edge effective-mass tensors are not meaningful for this material.
 
 **Effective masses** (fitted over the k-range of a confined carrier, k ≤ π/R ≈ 0.17 Å⁻¹, two-band Kane model with E₀ = E_g, same method for both carriers):
@@ -85,8 +84,8 @@ All inputs of the QD model come from our own HSE06+SOC calculations. Experimenta
 
 ## 5. Project history
 
-- **Earlier stage:** An earlier project report (TAP) modelled Ag₂Te with a tetragonal structure and PBE+U, and proposed a top-illuminated vertical photodiode (ITO / ZnO / Ag₂Te QD / MoO₃ / Au on Si). Two problems with that approach were identified. The tetragonal structure is the wrong crystal phase for room-temperature Ag₂Te. And a top-illuminated pixel does not match the integrated-photonics architecture of real FMCW receivers.
-- **Current stage:** The material chain was rebuilt on the correct **monoclinic β-phase** with **HSE06 + spin–orbit coupling** and validated against experiment. The vertical stack is kept as a **baseline**, and the waveguide-integrated receiver is the main device architecture.
+- **Earlier stage:** An earlier project report (TAP) modelled Ag₂Te with a tetragonal structure and PBE, and proposed a top-illuminated vertical photodiode (ITO / ZnO / Ag₂Te QD / MoO₃ / Au on Si). Two problems with that approach were identified. The tetragonal structure is the wrong crystal phase for room-temperature Ag₂Te. 
+- **Current stage:** The material chain was rebuilt on the correct **monoclinic β-phase** with **HSE06 + spin–orbit coupling** and validated against experiment.
 
 ## 6. Roadmap
 
