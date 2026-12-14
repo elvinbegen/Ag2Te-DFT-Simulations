@@ -4,7 +4,7 @@
 
 **Elvin Beğen** · MSc Thesis, Photonics · Izmir Institute of Technology (IZTECH) · Supervisor: Michael Barbier
 
-> **Status (December 2026):** in progress. The material chain is complete up to the optical constants of the quantum dots: bulk electronic structure, effective masses, a validated size-dependent QD model, the bulk dielectric function and the QD dielectric function including the measured size distribution. Next: effective-medium (Bruggeman) film constants and device simulations. Results are preliminary and will be updated.
+> **Status (December 2026):** in progress. The material chain is complete up to the optical constants of the quantum dots: bulk electronic structure, effective masses, a validated size-dependent QD model, the bulk dielectric function, the QD dielectric function including the measured size distribution, and the effective-medium (Bruggeman) optical constants of QD films for three QD sizes. Next: Lumerical import test and device simulations. Results are preliminary and will be updated.
 
 ---
 
@@ -71,6 +71,18 @@ All inputs of the QD model come from our own HSE06+SOC calculations. Experimenta
 - The high-frequency dielectric constant of the QD used in the Coulomb term of the QD model, ε∞ = 15.6 (range 15.1–16.2), comes from this calculation (scissor-shifted spectrum at the 1550 nm gap). The size-ensemble spectrum gives 15.4, inside this range, so the loop between the QD model and the optics is self-consistent.
 - Known limitation: the height of the absorption peak just above the gap depends on the k-point mesh; its effect will be quantified at device level.
 
+**Optical constants of QD films (Bruggeman EMA, `ema_film.py`):**
+- A QD film is modelled as three phases: QD cores, the ligand shell and void. The QD volume fraction follows from hard-sphere packing, f_QD = 0.64·[r/(r+l)]³ (Chehaibou et al. 2022). Three film types are produced: D1 (EDT), D2 (AgNO₃) and D3 (AgNO₃ + EDT), each with lower and upper bounds. The film n, k are exported as Lumerical materials.
+- Three QD sizes were run, all with σ_d/d = 0.130 (main variants, 1550 nm; D1 = EDT, D2 = AgNO₃):
+
+| ⟨d⟩ (nm) | Size choice | f_QD D1 / D2 | α D1 (cm⁻¹) | α D2 (cm⁻¹) | QD k peak (nm) |
+|---|---|---|---|---|---|
+| 3.61 | Wang 2025 peak (1400 nm) | 0.307 / 0.404 | 1.09×10⁴ | 1.94×10⁴ | 1260 |
+| 4.03 | Brus gap at 1550 nm | 0.329 / 0.422 | 2.75×10⁴ | 4.70×10⁴ | 1360 |
+| 4.80 | QD k peak at 1550 nm | 0.363 / 0.449 | 5.77×10⁴ | 8.35×10⁴ | 1550 |
+
+- Main finding: the QD volume fraction f_QD controls the film absorption; the matrix choice changes α(1550) by about ±20 % at f_QD = 0.33.
+
 <p align="center">
   <img src="figures/band_structure.png" width="49%" alt="HSE06+SOC band structure of monoclinic beta-Ag2Te"/>
   <img src="figures/brus_main_eV.png" width="49%" alt="QD gap versus diameter: hyperbolic Brus model against measured points"/>
@@ -81,6 +93,11 @@ All inputs of the QD model come from our own HSE06+SOC calculations. Experimenta
   <img src="figures/scissor_kk_ensemble.png" width="85%" alt="n and k of the QD size ensemble versus wavelength and frequency"/>
 </p>
 <p align="center"><em>Refractive index n and extinction coefficient k of the QDs for three mean sizes, averaged over the measured size distribution (thick lines), against wavelength (top) and frequency (bottom).</em></p>
+
+<p align="center">
+  <img src="figures/ema_alpha1550_vs_fQD_4.03nm.png" width="60%" alt="Film absorption coefficient at 1550 nm versus QD volume fraction"/>
+</p>
+<p align="center"><em>Absorption coefficient of the 4.03 nm QD film at 1550 nm versus QD volume fraction for four matrix choices; vertical lines: main values of the datasets.</em></p>
 
 ## 5. Project history
 
@@ -97,10 +114,13 @@ All inputs of the QD model come from our own HSE06+SOC calculations. Experimenta
 - [x] Hyperbolic Brus model validated against measured QD gaps with error bars
 - [x] HSE06+SOC LOPTICS (4×6×4), Kramers–Kronig check
 - [x] Scissor shift and size-ensemble (polydispersity) dielectric function of the QDs
-- [ ] Bruggeman EMA (QDs + ligand matrix, fill fraction 0.3–0.6) → Lumerical n,k files
+- [x] Bruggeman EMA (three-phase, D1/D2/D3 with bounds) for 3.61, 4.03 and 4.80 nm → Lumerical n,k files
 - [ ] Validation against measured Ag₂Te QD film absorption / EQE (Wang et al. 2025)
 
 **Device, electrical and system**
+- [ ] Lumerical import test (single film)
+- [ ] Vertical-stack device with the 3.61 nm films (Wang 2025 stack), compared with the measured EQE; k-scaling
+- [ ] Design at 4.03 and 4.80 nm
 - [ ] Baseline: vertical stack with TMM, FDTD check at the optimum
 - [ ] Waveguide receiver (FDE): Γ, modal absorption and L₉₅ vs QD thickness, waveguide width and thickness; SiN vs Si platforms
 - [ ] Taper and transition regions (EME / FDTD)
@@ -116,7 +136,7 @@ All inputs of the QD model come from our own HSE06+SOC calculations. Experimenta
 ├── README.md
 ├── docs/                         # script documentation (= Supporting Information)
 │   ├── 00_overview.md            # pipeline, data flow, computing environment, conventions
-│   ├── 01_vasp_calculations.md … 08_diagnostic_scripts.md
+│   ├── 01_vasp_calculations.md … 09_ema_film.md
 │   └── Supporting_Information_scripts.docx
 ├── figures/                      # figures produced by the scripts
 ├── monoclinic/                   # β-Ag₂Te (P2₁/c), main results
@@ -125,10 +145,11 @@ All inputs of the QD model come from our own HSE06+SOC calculations. Experimenta
 │   │   ├── HSE06_Band_Calculation/   # zero-weight HSE06+SOC band run inputs
 │   │   └── PBE_Band_Calculation/     # PBE+SOC run (starting WAVECAR) + plot
 │   ├── 03_Effective_Mass/        # carrier_mass.py
-│   │   └── archive/              # tensor.py, tensor2.py, mass_fit.py, hole_mass.py
+│   │   └── archive/              # tensor.py, tensor2.py, mass_fit.py, hole_mass.py, mass_avg.py
 │   ├── 04_QD_Model/              # brus.py
 │   │   └── data/wang2024_fig1m/  # digitized points with error bars (5 csv files)
-│   └── 05_Optical_Properties/    # INCAR_HSE_LOPTICS, optics_quick.py, scissor_kk.py (+ Bruggeman, next)
+│   ├── 05_Optical_Properties/    # INCAR_HSE_LOPTICS, optics_quick.py, scissor_kk.py
+│   └── 06_Film_EMA/              # ema_film.py (Bruggeman film n, k → Lumerical)
 └── tetragonal/                   # earlier PBE work on the tetragonal phase (archived, see Section 5)
 ```
 

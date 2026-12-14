@@ -38,6 +38,8 @@ These scripts were used to investigate the band edges of β-Ag₂Te. Their resul
 - Valence band: Γ is a saddle point. (0, 0, 1/3) is the maximum along the band path but not a stationary point in 3D (one principal "mass" negative); a point at (−0.027, −0.015, 0.350) is 8.9 meV higher. The fundamental gap is therefore ≤ 0.120 eV.
 - Conclusion: band-edge tensors describe the band only within a few meV of the edge, while a confined carrier occupies k ≈ π/R ≈ 0.16 Å⁻¹. The QD masses are therefore taken from fits over that k-range (`carrier_mass.py`).
 
+**Figure.** `figures/mass_fittensor.png` (tensor2 run): points are HSE06+SOC eigenvalues; solid lines, quadratic + quartic fit; dotted lines, Kane fit.
+
 **Reference.** A. Fonari, C. Sutton, Effective Mass Calculator for Semiconductors (2012), https://github.com/afonari/emc — finite-difference tensor approach.
 
 ## 4. hole_mass.py (superseded by carrier_mass.py)
@@ -45,5 +47,7 @@ These scripts were used to investigate the band edges of β-Ag₂Te. Their resul
 First version of the energy-window hole fit at Γ (parabolic and Kane, k ≤ 0.17 Å⁻¹). Identical results to `carrier_mass.py --carrier hole`; replaced so that both carriers use the same script.
 
 ## 5. mass_avg.py (superseded)
+
+Now kept in `monoclinic/03_Effective_Mass/archive/`.
 
 Earlier energy-window fit of the electron along the four Γ directions (windows 0.6 and 1.0 eV) with a **free** Kane E₀ per direction (0.13–1.05 eV), harmonic mean 0.033 m₀. Replaced because the Brus model uses E₀ = E_g = 0.178 eV; a mass fitted with a different E₀ is not consistent with that term. The hole mass at the path VBM (2.48 m₀, parabolic), used only in the indirect-gap comparison variant, comes from this script.

@@ -15,9 +15,9 @@ The thesis evaluates colloidal β-Ag₂Te quantum dots (QDs) as the absorber of 
 3. **Size-dependent QD gap** from a hyperbolic (two-band Kane) Brus model, validated against the measured sizing data of Wang et al. (2024).
 4. **Bulk dielectric function** (VASP LOPTICS, HSE06 + SOC).
 5. **QD dielectric function**: scissor shift of the bulk spectrum to the QD gap, Kramers–Kronig transformation, and averaging over the measured size distribution (polydispersity).
-6. **Film optical constants** (Bruggeman effective medium, QDs + ligand matrix) → n, k tables for Lumerical. *(next step)*
+6. **Film optical constants**: three-phase Bruggeman effective medium (QD + ligand shell + void), with the QD volume fraction from hard-sphere packing, f_QD = 0.64·[r/(r+l)]³ (Chehaibou et al. 2022), for three film datasets (D1 EDT, D2 AgNO₃, D3 AgNO₃+EDT) → n, k tables for Lumerical. *(done)*
 
-Every number that enters the QD model (band gap, electron and hole masses, high-frequency dielectric constant) comes from our own calculations. Experimental data (Wang et al. 2024, Fig. 1m) are used only for validation and for the measured size dispersion.
+Every number that enters the QD model (band gap, electron and hole masses, high-frequency dielectric constant) comes from our own calculations. Experimental data (Wang et al. 2024, Fig. 1m) are used only for validation and for the measured size dispersion. The film model (step 6) uses literature values for the film geometry and the ligands (packing fraction, ligand length, refractive indices); each has its source in the `LITERATURE` dictionary of `ema_film.py`.
 
 ## 2. Data flow
 
@@ -31,8 +31,8 @@ flowchart TD
     E -->|vasprun.xml| G[scissor_kk.py]
     D -->|brus_main_curve.dat<br/>QD gaps, sigma_d/d| G
     G -->|eps_inf of the QD| D
-    G -->|nk_ens*.dat| H[Bruggeman EMA<br/>next step]
-    H --> I[Lumerical n,k tables]
+    G -->|nk_ens*.dat| H[ema_film.py<br/>Bruggeman EMA]
+    H -->|ema_load_materials.lsf<br/>*_lumerical.txt| I[Lumerical]
     S[SeeK-path JSON] --> J[bz_figure.py]
 ```
 
@@ -47,8 +47,9 @@ The arrow from `scissor_kk.py` back to `brus.py` is a consistency loop: the Coul
 | `bz_figure.py` | Brillouin zone and band path figure | `03_bz_figure.md` |
 | `carrier_mass.py` | Electron and hole effective masses (parabolic and Kane), harmonic mean, leave-one-out range | `04_carrier_mass.md` |
 | `brus.py` | Hyperbolic Brus model, validation against Wang 2024, uncertainty band, size dispersion | `05_brus.md` |
-| `optics_quick.py` | First check of a LOPTICS run (ε∞, bulk n, k) | `06_optics_quick.md` |
+| `optics_quick.py` | First check of a LOPTICS run (ε∞, bulk n, k) | `06_optics.md` |
 | `scissor_kk.py` | Scissor shift, Kramers–Kronig, size-ensemble (polydispersity) n, k | `07_scissor_kk.md` |
+| `ema_film.py` | Bruggeman film n, k (three datasets, bounds, MG/Wiener limits), Lumerical export | `09_ema_film.md` |
 | `tensor.py`, `tensor2.py`, `mass_fit.py` (archived: `hole_mass.py`, `mass_avg.py`) | Effective-mass tensor runs and earlier mass analyses | `08_diagnostic_scripts.md` |
 
 ## 4. Computing environment
@@ -100,6 +101,14 @@ python3 optics_quick.py vasprun.xml
 python3 scissor_kk.py vasprun.xml --egap-dft 0.178 --target 0.911 0.800 0.722 | tee log_scissor_v5.txt
 python3 scissor_kk.py vasprun.xml --egap-dft 0.178 --ens-curve brus_main_curve.dat \
         --ens-mean 3.50 4.03 4.50 --ens-rel 0.130 | tee log_ensemble.txt
+
+# 5. film optical constants (Bruggeman EMA; 4.03 / 3.61 / 4.80 nm, see 09_ema_film.md)
+python3 scissor_kk.py vasprun.xml --egap-dft 0.178 --ens-curve brus_main_curve.dat \
+        --ens-mean 3.61 4.80 4.90 5.00 5.10 --ens-rel 0.130
+python3 ema_film.py nk_ens4.03_rel0.130.dat --extra nk_ens3.61_rel0.130.dat nk_ens4.80_rel0.130.dat \
+        nk_ens4.90_rel0.130.dat nk_ens5.00_rel0.130.dat nk_ens5.10_rel0.130.dat --outdir ema_out_4.03
+python3 ema_film.py nk_ens3.61_rel0.130.dat --outdir ema_out_3.61
+python3 ema_film.py nk_ens4.80_rel0.130.dat --outdir ema_out_4.80
 ```
 
 The `--target`, `--ens-mean` and `--ens-rel` values are not typed in by hand: `brus.py` prints both commands (TABLE 7 and TABLE 8 of its output).
