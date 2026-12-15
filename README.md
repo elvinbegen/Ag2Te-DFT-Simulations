@@ -122,12 +122,8 @@ All inputs of the QD model come from our own HSE06+SOC calculations. Experimenta
 - [ ] Vertical-stack device with the 3.61 nm films (Wang 2025 stack), compared with the measured EQE; k-scaling
 - [ ] Design at 4.03 and 4.80 nm
 - [ ] Baseline: vertical stack with TMM, FDTD check at the optimum
-- [ ] Waveguide receiver (FDE): Γ, modal absorption and L₉₅ vs QD thickness, waveguide width and thickness; SiN vs Si platforms
-- [ ] Taper and transition regions (EME / FDTD)
 - [ ] Electrical model: transit time, RC limit, dark current; responsivity, bandwidth and NEP
-- [ ] FMCW link model: SNR vs range; vertical stack vs waveguide vs InGaAs
 - [ ] 650 nm bench validation of the signal-processing chain
-- [ ] Open question: QD film linearity and saturation under strong LO power
 
 ## 7. Repository structure
 
